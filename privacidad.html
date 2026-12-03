@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Política de privacidad — cerebro-lector | Fabrizio Bonafina</title>
+<meta name="description" content="Política de privacidad de cerebro-lector, una aplicación personal de solo lectura que organiza el correo y los archivos de su titular. No comparte datos con terceros.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://fabrobona.github.io/portfolio/privacidad.html">
+<style>
+  :root{--bg:#0b0f14;--bg-elev:#111823;--border:#232e3d;--text:#e7edf5;--dim:#9fb0c3;--accent:#5fd0c0;}
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;}
+  main{max-width:760px;margin:0 auto;padding:40px 20px 64px;}
+  h1{font-size:28px;line-height:1.25;margin:0 0 8px;}
+  h2{font-size:19px;margin:36px 0 8px;color:var(--accent);}
+  p,li{color:var(--text);font-size:16px;}
+  ul{padding-left:22px;}
+  li{margin:6px 0;}
+  .meta{color:var(--dim);font-size:14px;margin:0 0 24px;}
+  .caja{background:var(--bg-elev);border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin:20px 0;}
+  a{color:var(--accent);text-underline-offset:3px;}
+  a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px;}
+  hr{border:0;border-top:1px solid var(--border);margin:48px 0 8px;}
+  nav a{display:inline-block;min-height:44px;line-height:44px;}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="./">← Volver al portfolio</a></nav>
+
+<h1>Política de privacidad de cerebro-lector</h1>
+<p class="meta">Última actualización: 3 de diciembre de 2026 · Responsable: Fabrizio Bonafina, Valencia (España)</p>
+
+<div class="caja">
+  <p><strong>En resumen:</strong> cerebro-lector es una aplicación <strong>personal</strong>, de <strong>solo lectura</strong>, que usa únicamente su titular con sus propias cuentas de Google. No la usa nadie más, no envía ni modifica nada, y no comparte datos con terceros.</p>
+</div>
+
+<h2>1. Qué es</h2>
+<p>cerebro-lector es una herramienta que corre en el ordenador de su titular. Lee, con su autorización, información de sus propias cuentas de Google para ordenarla en notas de texto privadas (un "segundo cerebro"). No es un servicio ofrecido al público.</p>
+
+<h2>2. A qué datos accede</h2>
+<p>Pide solo dos permisos de lectura de Google:</p>
+<ul>
+  <li><strong>Gmail (<code>gmail.readonly</code>):</strong> lee la <em>fecha, el remitente y el asunto</em> de los correos de las etiquetas o búsquedas que el titular elige, y un enlace al correo. No guarda el cuerpo de los mensajes ni sus adjuntos. Los códigos, localizadores y números largos del asunto se tapan antes de guardarlos.</li>
+  <li><strong>Google Drive (<code>drive.metadata.readonly</code>):</strong> lee <em>nombres, tipos y fechas</em> de los archivos. No lee su contenido. Los nombres que parecen documentos de identidad, claves o cuentas se omiten.</li>
+</ul>
+<p>La aplicación no puede enviar, borrar, mover ni editar correos ni archivos.</p>
+
+<h2>3. Para qué los usa</h2>
+<p>Únicamente para crear y actualizar las notas personales de su titular. No se usan para publicidad, no se venden, no se perfilan y no se utilizan para entrenar modelos de inteligencia artificial.</p>
+
+<h2>4. Dónde se guardan</h2>
+<ul>
+  <li>Las notas resultantes se guardan en el ordenador del titular y en una copia de seguridad privada en su propio Google Drive.</li>
+  <li>Las credenciales de acceso se guardan solo en el ordenador del titular, en una carpeta protegida, y nunca se publican.</li>
+  <li>No hay servidor propio ni base de datos de terceros: la información no pasa por ningún servicio de la aplicación.</li>
+</ul>
+
+<h2>5. Con quién se comparte</h2>
+<p>Con nadie. No se transfieren ni se ceden datos de Google a terceros.</p>
+
+<h2>6. Cómo retirar el acceso</h2>
+<ul>
+  <li>En cualquier momento, desde <a href="https://myaccount.google.com/permissions" rel="noopener">myaccount.google.com/permissions</a>, quitando el acceso de cerebro-lector.</li>
+  <li>Borrando la carpeta local de credenciales y las notas generadas.</li>
+</ul>
+
+<h2>7. Conservación y derechos</h2>
+<p>Los datos se conservan mientras el titular mantenga las notas y se pueden borrar en cualquier momento. Los asuntos y remitentes pueden incluir nombres o direcciones de otras personas que escribieron al titular; solo se guardan como referencia personal y no se comparten. Para cualquier consulta sobre esta política, escribir a <a href="mailto:fabrizio.bonafina@gmail.com">fabrizio.bonafina@gmail.com</a>.</p>
+
+<hr>
+<h2 lang="en">Privacy policy (English summary)</h2>
+<p lang="en">cerebro-lector is a personal, read-only tool used only by its owner with his own Google accounts. It requests two read-only scopes: <code>gmail.readonly</code> (date, sender and subject of selected emails; no message bodies or attachments) and <code>drive.metadata.readonly</code> (file names, types and dates; no file contents). Data is stored only on the owner's computer and in his private Google Drive backup. It is not sold, shared, used for advertising, or used to train AI models. Access can be revoked at any time at <a href="https://myaccount.google.com/permissions" rel="noopener">myaccount.google.com/permissions</a>. Contact: <a href="mailto:fabrizio.bonafina@gmail.com">fabrizio.bonafina@gmail.com</a>.</p>
+<p lang="en">cerebro-lector's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+</main>
+</body>
+</html>
