@@ -6,180 +6,86 @@
 <title>Fabrizio Bonafina — Implementación de IA</title>
 <meta name="description" content="AI Solutions Engineer: implementación de IA generativa y automatización de procesos en producción, con base Full-Stack .NET. Valencia, España.">
 <meta name="robots" content="noindex, nofollow">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#0b0f14;
-    --bg-elev:#111823;
-    --bg-elev-2:#161f2c;
-    --border:#232e3d;
-    --text:#e7edf5;
-    --text-dim:#9fb0c3;
-    --text-faint:#64758a;
-    --accent:#5fd0c0;
-    --accent-soft:rgba(95,208,192,0.12);
-    --accent-2:#7c9eff;
-    --radius:14px;
-    --maxw:920px;
-  }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    margin:0;
-    background:var(--bg);
-    color:var(--text);
-    font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
-    line-height:1.55;
-    -webkit-font-smoothing:antialiased;
-  }
-  a{color:inherit;}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
-  code, .mono{font-family:'JetBrains Mono',monospace;}
-
-  /* NAV */
-  header{
-    position:sticky;top:0;z-index:20;
-    background:rgba(11,15,20,0.82);
-    backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--border);
-  }
-  nav.wrap{display:flex;align-items:center;justify-content:space-between;height:64px;}
-  .brand{font-weight:700;font-size:15px;letter-spacing:0.02em;text-decoration:none;}
-  .brand span{color:var(--accent);}
-  .navlinks{display:flex;gap:28px;list-style:none;margin:0;padding:0;}
-  .navlinks a{font-size:14px;color:var(--text-dim);text-decoration:none;transition:color .15s;}
-  .navlinks a:hover{color:var(--text);}
-  .nav-cta{
-    font-size:13px;font-weight:600;padding:8px 16px;border-radius:999px;
-    background:var(--accent);color:#08211d;text-decoration:none;
-  }
-  @media (max-width:680px){ .navlinks{display:none;} }
-
-  /* HERO */
-  .hero{padding:96px 0 72px;}
-  .eyebrow{
-    display:inline-flex;align-items:center;gap:8px;
-    font-size:13px;color:var(--accent);font-weight:600;
-    background:var(--accent-soft);border:1px solid rgba(95,208,192,0.25);
-    padding:6px 14px;border-radius:999px;margin-bottom:24px;
-  }
-  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);}
-  h1{
-    font-size:clamp(34px,5.5vw,54px);
-    line-height:1.08;font-weight:800;letter-spacing:-0.02em;
-    margin:0 0 20px;
-  }
-  h1 .grad{
-    background:linear-gradient(95deg,var(--accent),var(--accent-2));
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-  }
-  .lede{font-size:19px;color:var(--text-dim);max-width:640px;margin:0 0 36px;}
-  .cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:56px;}
-  .btn{
-    display:inline-flex;align-items:center;gap:8px;
-    padding:13px 22px;border-radius:10px;font-weight:600;font-size:14.5px;
-    text-decoration:none;transition:transform .15s,border-color .15s,background .15s;
-    border:1px solid transparent;
-  }
-  .btn-primary{background:var(--accent);color:#08211d;}
-  .btn-primary:hover{transform:translateY(-1px);}
-  .btn-ghost{border-color:var(--border);color:var(--text);}
-  .btn-ghost:hover{border-color:var(--accent);color:var(--accent);}
-
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}
-  .stat{background:var(--bg-elev);padding:20px 18px;}
-  .stat b{display:block;font-size:24px;font-weight:800;color:var(--text);}
-  .stat span{font-size:12.5px;color:var(--text-faint);}
-  @media (max-width:680px){ .stats{grid-template-columns:repeat(2,1fr);} }
-
-  /* SECTIONS */
-  section{padding:64px 0;border-top:1px solid var(--border);}
-  .section-head{margin-bottom:40px;}
-  .kicker{font-size:12.5px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px;}
-  h2{font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-0.01em;margin:0 0 12px;}
-  .section-sub{color:var(--text-dim);max-width:620px;margin:0;}
-
-  /* PROJECT */
-  .project-card{
-    background:linear-gradient(180deg,var(--bg-elev),var(--bg-elev-2));
-    border:1px solid var(--border);border-radius:var(--radius);
-    padding:36px;
-  }
-  .project-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;margin-bottom:18px;}
-  .project-title{font-size:22px;font-weight:700;margin:0 0 6px;}
-  .project-status{font-size:12.5px;color:var(--accent);font-weight:600;}
-  .project-desc{color:var(--text-dim);margin:0 0 22px;max-width:640px;}
-  .feature-list{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:12px;}
-  .feature-list li{
-    display:flex;gap:12px;font-size:14.5px;color:var(--text);
-    padding-left:0;
-  }
-  .feature-list li::before{
-    content:"→";color:var(--accent);font-weight:700;flex-shrink:0;
-  }
-  .tag-row{display:flex;flex-wrap:wrap;gap:8px;}
-  .tag{
-    font-size:12.5px;font-family:'JetBrains Mono',monospace;
-    padding:5px 11px;border-radius:6px;
-    background:var(--bg);border:1px solid var(--border);color:var(--text-dim);
-  }
-
-  /* EXPERIENCE */
-  .timeline{border-left:2px solid var(--border);margin-left:6px;}
-  .tl-item{position:relative;padding:0 0 34px 28px;}
-  .tl-item:last-child{padding-bottom:0;}
-  .tl-item::before{
-    content:"";position:absolute;left:-7px;top:4px;
-    width:12px;height:12px;border-radius:50%;
-    background:var(--bg);border:2px solid var(--accent);
-  }
-  .tl-item.current::before{background:var(--accent);}
-  .tl-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;margin-bottom:4px;}
-  .tl-role{font-weight:700;font-size:16.5px;}
-  .tl-period{font-size:13px;color:var(--text-faint);font-family:'JetBrains Mono',monospace;white-space:nowrap;}
-  .tl-company{color:var(--accent);font-size:14px;font-weight:600;margin-bottom:8px;}
-  .tl-desc{color:var(--text-dim);font-size:14.5px;margin:0;max-width:600px;}
-  .tl-more{margin-top:24px;padding-top:24px;border-top:1px dashed var(--border);color:var(--text-faint);font-size:13.5px;}
-
-  /* SKILLS */
-  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;}
-  .skill-card{background:var(--bg-elev);border:1px solid var(--border);border-radius:12px;padding:22px;}
-  .skill-card h3{font-size:14px;margin:0 0 14px;color:var(--accent);}
-  .skill-card .tag-row .tag{background:var(--bg);}
-
-  /* CONTACT */
-  .contact-card{
-    background:var(--bg-elev);border:1px solid var(--border);border-radius:var(--radius);
-    padding:44px;text-align:center;
-  }
-  .contact-card h2{margin-bottom:12px;}
-  .contact-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:28px;}
-
-  footer{padding:32px 0;text-align:center;color:var(--text-faint);font-size:13px;}
-
-  /* LANGUAGE SWITCH */
-  .lang{display:flex;border:1px solid var(--border);border-radius:999px;padding:2px;margin-left:auto;margin-right:14px;}
-  .lang button{
-    background:none;border:0;color:var(--text-dim);font:inherit;font-size:12px;font-weight:700;
-    letter-spacing:0.04em;padding:5px 11px;border-radius:999px;cursor:pointer;
-  }
-  .lang button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);}
-  .lang button:focus-visible{outline:2px solid var(--accent);outline-offset:1px;}
-  .nav-cta{white-space:nowrap;}
-  .brand{white-space:nowrap;}
-  @media (max-width:680px){ .lang{margin-right:8px;} }
-  @media (max-width:480px){
-    nav.wrap{padding:0 16px;}
-    .brand{font-size:12px;letter-spacing:-0.01em;}
-    .nav-cta{font-size:12px;padding:7px 10px;}
-    .lang button{padding:5px 8px;font-size:11px;}
-    .lang{margin-right:6px;}
-  }
+  :root{--bg:#f7f5fb;--panel:#fff;--raised:#efebf8;--text:#221b33;--muted:#5c5273;--border:#e3ddf0;--accent:#a8442a;--on:#fff;--leaf:#1f6b3a;--r:12px;--maxw:920px;--voz:Fraunces,Georgia,'Times New Roman',serif}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  code,.mono{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:var(--on);padding:10px 14px;border-radius:8px;z-index:50}
+  .skip:focus{left:8px}
+  header{position:sticky;top:0;z-index:20;background:rgba(247,245,251,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+  nav.wrap{display:flex;align-items:center;gap:14px;min-height:64px}
+  .brand{font-family:var(--voz);font-weight:700;font-size:17px;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
+  .brand span{color:var(--accent)}
+  .navlinks{display:flex;gap:6px;list-style:none;margin:0 auto 0 18px;padding:0}
+  .navlinks a{font-size:14px;color:var(--muted);text-decoration:none;padding:10px 10px;display:inline-block;border-radius:8px}
+  .navlinks a:hover{color:var(--text);background:var(--raised)}
+  .lang{display:flex;border:1px solid var(--border);border-radius:999px;padding:2px;margin-left:auto;background:var(--panel)}
+  .lang button{background:none;border:0;color:var(--muted);font:inherit;font-size:12px;font-weight:700;letter-spacing:.04em;min-width:44px;min-height:44px;border-radius:999px;cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--accent);color:var(--on)}
+  .nav-cta{font-size:13px;font-weight:600;padding:0 16px;min-height:44px;display:inline-flex;align-items:center;border-radius:999px;background:var(--accent);color:var(--on);text-decoration:none;white-space:nowrap}
+  @media(max-width:760px){.navlinks{display:none}}
+  @media(max-width:560px){header{position:static}nav.wrap{padding:0 16px;flex-wrap:wrap;padding-block:6px}.nav-cta{font-size:12px;padding:0 12px}}
+  .hero{padding:80px 0 64px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--accent);font-weight:600;background:var(--panel);border:1px solid var(--border);padding:6px 14px;border-radius:999px;margin-bottom:24px}
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  h1{font-family:var(--voz);font-size:clamp(34px,5.5vw,54px);line-height:1.1;font-weight:700;letter-spacing:-.01em;margin:0 0 20px}
+  h1 .grad{color:var(--accent);font-style:italic}
+  .lede{font-size:19px;color:var(--muted);max-width:640px;margin:0 0 32px}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:48px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 22px;min-height:46px;border-radius:12px;font-weight:600;font-size:14.5px;text-decoration:none;border:1px solid transparent}
+  .btn-primary{background:var(--accent);color:var(--on)}
+  .btn-primary:hover{filter:brightness(1.08)}
+  .btn-ghost{border-color:var(--border);background:var(--panel);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+  .stat{background:var(--panel);padding:18px}
+  .stat b{display:block;font-family:var(--voz);font-size:26px;font-weight:700}
+  .stat span{font-size:13px;color:var(--muted)}
+  @media(max-width:680px){.stats{grid-template-columns:repeat(2,1fr)}.hero{padding:48px 0 40px}.lede{font-size:17px}}
+  section{padding:60px 0;border-top:1px solid var(--border)}
+  .section-head{margin-bottom:32px}
+  .kicker{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+  h2{font-family:var(--voz);font-size:clamp(25px,3vw,33px);font-weight:700;margin:0 0 12px}
+  .section-sub{color:var(--muted);max-width:620px;margin:0}
+  .project-card{background:var(--panel);border:1px solid var(--border);border-radius:var(--r);padding:32px;margin-bottom:20px}
+  .project-card:last-child{margin-bottom:0}
+  @media(max-width:560px){.project-card{padding:22px 18px}}
+  .project-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+  .project-title{font-family:var(--voz);font-size:21px;font-weight:700;margin:0 0 6px}
+  .project-status{font-size:13px;color:var(--leaf);font-weight:600;margin:0}
+  .project-desc{color:var(--muted);margin:0 0 20px;max-width:640px}
+  .feature-list{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:12px}
+  .feature-list li{display:flex;gap:12px;font-size:15px}
+  .feature-list li::before{content:"→";color:var(--accent);font-weight:700;flex-shrink:0}
+  .tag-row{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-size:12.5px;font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;padding:5px 11px;border-radius:8px;background:var(--raised);color:var(--muted)}
+  .timeline{border-left:2px solid var(--border);margin-left:6px}
+  .tl-item{position:relative;padding:0 0 30px 26px}
+  .tl-item:last-child{padding-bottom:0}
+  .tl-item::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+  .tl-item.current::before{background:var(--accent)}
+  .tl-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;margin-bottom:4px}
+  .tl-role{font-family:var(--voz);font-weight:700;font-size:17.5px}
+  .tl-period{font-size:13px;color:var(--muted);font-family:ui-monospace,'Cascadia Mono',Consolas,monospace}
+  .tl-company{color:var(--accent);font-size:14px;font-weight:600;margin-bottom:8px}
+  .tl-desc{color:var(--muted);font-size:15px;margin:0;max-width:620px}
+  .tl-more{margin-top:24px;padding-top:24px;border-top:1px dashed var(--border);color:var(--muted);font-size:14px}
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .skill-card{background:var(--panel);border:1px solid var(--border);border-radius:var(--r);padding:20px}
+  .skill-card h3{font-size:13px;letter-spacing:.06em;margin:0 0 14px;color:var(--accent)}
+  .contact-card{background:var(--panel);border:1px solid var(--border);border-radius:var(--r);padding:40px 24px;text-align:center}
+  .contact-links{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:26px}
+  footer{padding:32px 0;text-align:center;color:var(--muted);font-size:13px}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<a class="skip" href="#metodo">Saltar al contenido</a>
 
 <header>
   <nav class="wrap">
@@ -204,7 +110,7 @@
     <div class="eyebrow"><span class="dot"></span> AI Solutions Engineer · Implementación de IA</div>
     <h1>Implemento IA que funciona<br><span class="grad">de verdad</span>.</h1>
     <p class="lede">
-      6+ años en empresas internacionales. Entiendo el proceso junto a quien lo usa, diseño
+      7+ años desarrollando software en empresas internacionales. Entiendo el proceso junto a quien lo usa, diseño
       la solución con agentes y automatizaciones, la integro con los sistemas existentes y
       la dejo funcionando — no demos, sistemas en producción. Mi base es desarrollo Full-Stack .NET.
     </p>
@@ -214,7 +120,7 @@
       <a class="btn btn-ghost" href="mailto:fabrizio.bonafina@gmail.com">Escribime</a>
     </div>
     <div class="stats">
-      <div class="stat"><b>6+</b><span>años de experiencia</span></div>
+      <div class="stat"><b>7+</b><span>años de experiencia</span></div>
       <div class="stat"><b>IA</b><span>Agentes &amp; automatización</span></div>
       <div class="stat"><b>.NET</b><span>C# · ASP.NET Core</span></div>
       <div class="stat"><b>ES</b><span>Valencia, España</span></div>
@@ -244,23 +150,25 @@
       <div class="section-head">
         <p class="kicker">Proyecto destacado</p>
         <h2>AppControl</h2>
-        <p class="section-sub">Plataforma de finanzas personales con IA, diseñada y construida por mí de punta a punta — en uso real, todos los días.</p>
+        <p class="section-sub">Dos productos que diseñé y construí de punta a punta, en uso real todos los días.</p>
       </div>
       <div class="project-card">
         <div class="project-head">
           <div>
-            <p class="project-title">Finanzas personales, resueltas con un bot y un modelo de lenguaje</p>
+            <p class="project-title">AppControl — finanzas, vida diaria y salud con IA</p>
             <p class="project-status">● En producción desde 2026</p>
           </div>
         </div>
         <p class="project-desc">
-          Aplicación full-stack que centraliza cuentas, gastos y presupuesto. La parte
-          interesante no es el CRUD: es todo lo que corre solo, sin que yo tenga que tocar nada.
+          Conjunto de aplicaciones sobre una misma base que centraliza cuentas, gastos, rutinas y salud.
+          La parte interesante no es el CRUD: es todo lo que corre solo, y que la IA propone y yo decido.
         </p>
         <ul class="feature-list">
           <li>Bot de Telegram con IA generativa (Gemini) que lee fotos de tickets y transcribe audios para categorizar gastos automáticamente.</li>
           <li>Motor de categorización automática de transacciones y sincronización bancaria vía API.</li>
+          <li>Bandeja de aprobaciones: nada mueve dinero solo, la app propone y una persona aprueba. Widgets para Android.</li>
           <li>Alertas y reportes financieros programados por cron job, con auditoría de seguridad en funciones serverless (RLS, control de acceso).</li>
+          <li>Oficina de agentes de IA con ficha, tope de gasto y puertas de aprobación, y un CRM con envío de correo que respeta la baja de un paso y el RGPD.</li>
         </ul>
         <div class="tag-row">
           <span class="tag">Next.js</span>
@@ -270,6 +178,31 @@
           <span class="tag">Edge Functions</span>
           <span class="tag">Telegram Bot API</span>
           <span class="tag">Gemini API</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-head">
+          <div>
+            <p class="project-title">Tarjeta de fidelidad digital — ValenUpTech</p>
+            <p class="project-status">● Producto propio para comercios</p>
+          </div>
+          <a class="btn btn-ghost" href="https://valenuptech.valenuptech.workers.dev/es/" target="_blank" rel="noopener">Ver ValenUpTech</a>
+        </div>
+        <p class="project-desc">
+          Servicio de mi empresa, ValenUpTech LLC: tarjeta de sellos con QR para comercios locales,
+          sin app que instalar, junto con panel del dueño y asistente de WhatsApp.
+        </p>
+        <ul class="feature-list">
+          <li>Cada negocio tiene su propia base de datos y su propio servicio, aislados de los demás.</li>
+          <li>Alta automatizada de principio a fin, con claves generadas y guardadas solo en local.</li>
+          <li>Web de la empresa bilingüe, con aviso legal, privacidad y cookies conforme al RGPD.</li>
+        </ul>
+        <div class="tag-row">
+          <span class="tag">Cloudflare Workers</span>
+          <span class="tag">D1</span>
+          <span class="tag">WhatsApp</span>
+          <span class="tag">QR</span>
+          <span class="tag">RGPD</span>
         </div>
       </div>
     </div>
@@ -323,6 +256,14 @@
         <h2>Dónde apliqué todo esto</h2>
       </div>
       <div class="timeline">
+        <div class="tl-item current">
+          <div class="tl-top">
+            <span class="tl-role">Fundador</span>
+            <span class="tl-period">2025 — presente</span>
+          </div>
+          <div class="tl-company">ValenUpTech LLC</div>
+          <p class="tl-desc">Empresa propia que presta servicios de IA y automatización a pequeños negocios: webs, tarjeta de fidelidad, asistente de WhatsApp, panel del dueño y automatización de procesos.</p>
+        </div>
         <div class="tl-item current">
           <div class="tl-top">
             <span class="tl-role">Ingeniero de Software .NET</span>
@@ -394,6 +335,7 @@
             <span class="tag">React</span>
             <span class="tag">TypeScript</span>
             <span class="tag">JavaScript</span>
+            <span class="tag">Next.js</span>
           </div>
         </div>
         <div class="skill-card">
@@ -403,6 +345,8 @@
             <span class="tag">PostgreSQL</span>
             <span class="tag">Supabase</span>
             <span class="tag">Azure</span>
+            <span class="tag">Cloudflare</span>
+            <span class="tag">Vercel</span>
             <span class="tag">CI/CD</span>
             <span class="tag">Git</span>
           </div>
@@ -443,8 +387,8 @@
     'AI Solutions Engineer · Implementación de IA': 'AI Solutions Engineer · AI Implementation',
     'Implemento IA que funciona': 'I implement AI that works',
     'de verdad': 'for real',
-    '6+ años en empresas internacionales. Entiendo el proceso junto a quien lo usa, diseño la solución con agentes y automatizaciones, la integro con los sistemas existentes y la dejo funcionando — no demos, sistemas en producción. Mi base es desarrollo Full-Stack .NET.':
-      '6+ years at international companies. I understand the process together with the people who use it, design the solution with agents and automations, integrate it with existing systems and get it running — not demos, production systems. My background is Full-Stack .NET development.',
+    '7+ años desarrollando software en empresas internacionales. Entiendo el proceso junto a quien lo usa, diseño la solución con agentes y automatizaciones, la integro con los sistemas existentes y la dejo funcionando — no demos, sistemas en producción. Mi base es desarrollo Full-Stack .NET.':
+      '7+ years building software at international companies. I understand the process together with the people who use it, design the solution with agents and automations, integrate it with existing systems and get it running — not demos, production systems. My background is Full-Stack .NET development.',
     'Cómo trabajo': 'How I work',
     'Implementar IA es más que escribir código': 'Implementing AI is more than writing code',
     'El método que repito en cada proceso que automatizo.': 'The method I repeat on every process I automate.',
@@ -462,18 +406,34 @@
     'Agentes & automatización': 'Agents & automation',
     'Valencia, España': 'Valencia, Spain',
     'Proyecto destacado': 'Featured project',
-    'Plataforma de finanzas personales con IA, diseñada y construida por mí de punta a punta — en uso real, todos los días.':
-      'Personal finance platform with AI, designed and built end to end by me — in real daily use.',
-    'Finanzas personales, resueltas con un bot y un modelo de lenguaje': 'Personal finances, handled by a bot and a language model',
+    'Dos productos que diseñé y construí de punta a punta, en uso real todos los días.':
+      'Two products I designed and built end to end, in real daily use.',
+    'AppControl — finanzas, vida diaria y salud con IA': 'AppControl — finances, daily life and health with AI',
     '● En producción desde 2026': '● In production since 2026',
-    'Aplicación full-stack que centraliza cuentas, gastos y presupuesto. La parte interesante no es el CRUD: es todo lo que corre solo, sin que yo tenga que tocar nada.':
-      "Full-stack application that centralizes accounts, expenses and budget. The interesting part isn't the CRUD: it's everything that runs on its own, without me having to touch anything.",
+    'Conjunto de aplicaciones sobre una misma base que centraliza cuentas, gastos, rutinas y salud. La parte interesante no es el CRUD: es todo lo que corre solo, y que la IA propone y yo decido.':
+      "A set of apps on one shared foundation that centralizes accounts, expenses, routines and health. The interesting part isn't the CRUD: it's everything that runs on its own, and that the AI proposes while I decide.",
     'Bot de Telegram con IA generativa (Gemini) que lee fotos de tickets y transcribe audios para categorizar gastos automáticamente.':
       'Telegram bot with generative AI (Gemini) that reads receipt photos and transcribes voice messages to categorize expenses automatically.',
     'Motor de categorización automática de transacciones y sincronización bancaria vía API.':
       'Automatic transaction categorization engine and bank synchronization via API.',
+    'Bandeja de aprobaciones: nada mueve dinero solo, la app propone y una persona aprueba. Widgets para Android.':
+      'Approvals inbox: nothing moves money by itself, the app proposes and a person approves. Android widgets.',
+    'Oficina de agentes de IA con ficha, tope de gasto y puertas de aprobación, y un CRM con envío de correo que respeta la baja de un paso y el RGPD.':
+      'An office of AI agents, each with a role card, spending cap and approval gates, and a CRM whose email sending honors one-step unsubscribe and GDPR.',
     'Alertas y reportes financieros programados por cron job, con auditoría de seguridad en funciones serverless (RLS, control de acceso).':
       'Financial alerts and reports scheduled by cron job, with security auditing of serverless functions (RLS, access control).',
+    'Tarjeta de fidelidad digital — ValenUpTech': 'Digital loyalty card — ValenUpTech',
+    '● Producto propio para comercios': '● Own product for local shops',
+    'Ver ValenUpTech': 'See ValenUpTech',
+    'Servicio de mi empresa, ValenUpTech LLC: tarjeta de sellos con QR para comercios locales, sin app que instalar, junto con panel del dueño y asistente de WhatsApp.':
+      'A service from my company, ValenUpTech LLC: a QR stamp card for local shops, with no app to install, along with an owner dashboard and a WhatsApp assistant.',
+    'Cada negocio tiene su propia base de datos y su propio servicio, aislados de los demás.':
+      'Each business has its own database and its own service, isolated from the others.',
+    'Alta automatizada de principio a fin, con claves generadas y guardadas solo en local.':
+      'Fully automated setup, with keys generated and stored locally only.',
+    'Web de la empresa bilingüe, con aviso legal, privacidad y cookies conforme al RGPD.':
+      'Bilingual company website, with legal notice, privacy and cookies in line with GDPR.',
+    'Saltar al contenido': 'Skip to content',
     'Código público': 'Public code',
     'Repositorios': 'Repositories',
     'Código que se puede leer, ejecutar y probar.': 'Code you can read, run and test.',
@@ -491,6 +451,9 @@
     '65 tests unitarios y 17 de integración en .NET, más 39 en Angular. Docker Compose y CI incluidos.':
       '65 unit and 17 integration tests in .NET, plus 39 in Angular. Docker Compose and CI included.',
     'Dónde apliqué todo esto': 'Where I applied all this',
+    'Fundador': 'Founder',
+    'Empresa propia que presta servicios de IA y automatización a pequeños negocios: webs, tarjeta de fidelidad, asistente de WhatsApp, panel del dueño y automatización de procesos.':
+      'My own company, providing AI and automation services to small businesses: websites, loyalty card, WhatsApp assistant, owner dashboard and process automation.',
     'Ingeniero de Software .NET': '.NET Software Engineer',
     '2025 — presente': '2025 — present',
     'Desarrollador principal en proyectos estratégicos para el Ministerio de Turismo e Industria. Pipelines de CI/CD y análisis de calidad de código con SonarQube.':
